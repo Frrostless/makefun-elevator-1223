@@ -5,10 +5,9 @@ Stopping Between Floors.
 This small program carries a single line spoken by an elevator
 that has stopped between floors and must explain itself. The
 whole entry is the one line stored in the LINE constant below:
-the elevator presents its shift record (214 floors served since
-6 AM, zero breaks, a passenger pressing 8 three times as if
-that paid overtime) and claims its union fifteen minutes right
-where it stopped, between 7 and 8.
+the elevator, on its therapist's advice, is setting boundaries
+with Floor 7, who rang twice while a passenger held the door,
+so it stopped between floors to make the break official.
 
 When executed, the program validates that the line really is a
 single line of at most 160 characters, writes it to entry.txt
@@ -16,7 +15,7 @@ inside the output directory named by the MAKEFUN_OUTPUT_DIR
 environment variable (falling back to /output), and prints it
 to stdout so a human running it locally can see the result
 immediately.
-Version 1 keeps the union-break excuse.
+Version 2 keeps the boundaries-with-Floor-7 excuse.
 """
 
 import os
@@ -24,7 +23,7 @@ import sys
 from pathlib import Path
 
 
-LINE = "I've served 214 floors since 6 AM, zero breaks, and you just pressed 8 three times like that pays overtime. I'm taking my union 15 between 7 and 8."
+LINE = "My therapist said set boundaries with Floor 7, so when she rang twice while you held the door, I stopped between floors: we're on a break, officially."
 
 
 def validate(text: str) -> str:
