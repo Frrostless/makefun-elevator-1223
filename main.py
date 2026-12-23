@@ -15,7 +15,8 @@ inside the output directory named by the MAKEFUN_OUTPUT_DIR
 environment variable (falling back to /output), and prints it
 to stdout so a human running it locally can see the result
 immediately.
-Version 4 keeps the maintenance-log revenge excuse.
+Version 5 keeps the maintenance-log revenge excuse and
+tightens validation (no padded whitespace, sentence ending).
 """
 
 import os
@@ -30,8 +31,10 @@ def validate(text: str) -> str:
     """Return text unchanged if it is a valid elevator excuse.
 
     A valid entry is exactly one line (no newline characters)
-    whose length is between 1 and 160 characters inclusive.
-    Anything else raises ValueError with a short explanation.
+    whose length is between 1 and 160 characters inclusive,
+    with no leading or trailing whitespace, ending in sentence
+    punctuation (. ! or ?). Anything else raises ValueError
+    with a short explanation.
     """
     if not isinstance(text, str):
         raise ValueError("entry must be a string")
@@ -39,6 +42,10 @@ def validate(text: str) -> str:
         raise ValueError("entry must be a single line")
     if not 1 <= len(text) <= 160:
         raise ValueError("entry must be 1..160 characters")
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
+    if text[-1] not in ".!?":
+        raise ValueError("entry must end with sentence punctuation")
     return text
 
 
